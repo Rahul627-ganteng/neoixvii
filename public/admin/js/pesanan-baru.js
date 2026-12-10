@@ -9,15 +9,26 @@ const angka = (v) => { const d = String(v ?? '').replace(/\D/g, ''); return d ==
 
 /** Kembalikan elemen form. selesai(kode) dipanggil setelah pesanan tersimpan. */
 export async function formPesananBaru(supabase, { selesai, tutup }) {
-  const [katalog, mitra] = await Promise.all([
+  const [katalog, mitra, pelanggan] = await Promise.all([
     q(supabase.from('v_katalog_admin').select('code,aplikasi,tipe,varian,harga,hpp,stok,stok_jumlah,tampil')
       .order('sort_kategori').order('sort_aplikasi').order('sort_tipe').order('sort_varian')),
     q(supabase.from('partners').select('id,name,referral_code,is_active').order('name')).catch(() => []),
+    q(supabase.from('v_pelanggan').select('id,nama,wa,pesanan').order('terakhir', { ascending: false, nullsFirst: false }).limit(3000)).catch(() => []),
   ]);
   const items = [];   // {code?, app, tipe, varian, harga, hpp, hari?, luar}
 
-  const nama = el('input', { type: 'text', maxlength: 60, placeholder: 'Nama pembeli', autocomplete: 'off' });
+  // pembeli lama: ketik namanya → pilih dari saran → nomor WhatsApp terisi (pesanan masuk ke riwayatnya)
+  const labelPl = (p) => `${p.nama}${p.wa ? ' · +' + p.wa : ''}${p.pesanan ? ` · ${p.pesanan}× beli` : ''}`;
+  const saranPl = el('datalist', { id: 'saranPelanggan' }, pelanggan.map((p) => el('option', { value: labelPl(p) })));
+  const nama = el('input', { type: 'text', maxlength: 60, placeholder: 'Nama pembeli (ketik untuk cari pembeli lama)', autocomplete: 'off', list: 'saranPelanggan' });
   const wa = el('input', { type: 'tel', inputmode: 'tel', placeholder: '08… (opsional)' });
+  nama.addEventListener('change', () => {
+    const p = pelanggan.find((x) => labelPl(x) === nama.value);
+    if (!p) return;
+    nama.value = p.nama.slice(0, 60);
+    if (p.wa) wa.value = '+' + p.wa;
+    toast(`Pembeli lama: ${p.nama}${p.pesanan ? ` (${p.pesanan}× beli)` : ''}`);
+  });
   const sumber = el('select', {}, Object.entries(SUMBER).filter(([k]) => k !== 'web').map(([k, l]) => el('option', { value: k }, l)));
   const tanggal = el('input', { type: 'date', value: hariIni(), max: hariIni() });
   const status = el('select', {},
@@ -119,7 +130,7 @@ export async function formPesananBaru(supabase, { selesai, tutup }) {
     el('div', { class: 'row', style: 'justify-content:space-between' }, el('h2', {}, 'Pesanan baru'),
       el('button', { type: 'button', class: 'sec kecil', onclick: tutup }, 'Tutup')),
     el('p', { class: 'sub' }, 'Untuk penjualan yang tidak lewat website. Status Aktif langsung mengisi masa aktif, mengurangi stok, dan mencatat komisi affiliate, sama seperti pesanan dari website.'),
-    el('div', { class: 'grid2' }, isian('Nama pembeli', nama), isian('No. WhatsApp', wa, 'Dipakai untuk link garansi & pengingat.'),
+    saranPl, el('div', { class: 'grid2' }, isian('Nama pembeli', nama), isian('No. WhatsApp', wa, 'Dipakai untuk link garansi & pengingat.'),
       isian('Sumber penjualan', sumber), isian('Tanggal transaksi', tanggal, 'Boleh mundur untuk mencatat penjualan yang terlewat.')),
     el('h3', { class: 'judul-kecil' }, 'Item'),
     cari, hasilCari, daftar, el('div', { class: 'row', style: 'margin-top:8px' }, tambahLuar),
