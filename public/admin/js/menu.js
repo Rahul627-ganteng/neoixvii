@@ -19,6 +19,7 @@ const IKON = {
   sorotan: ['M4 9.5l13-5.5v16L4 14.5z', 'M4 9.5v5', 'M7.5 15.5l1.5 4.5h2.5l-1-4', 'M20 9.5v5'],
   pesanan: ['M6 3h12l1 4H5z', 'M5 7h14l-1.2 12.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z', 'M9 11a3 3 0 0 0 6 0'],
   laporan: ['M4 20V10M10 20V4M16 20v-7M22 20H2'],
+  invoice: ['M6 3h12v18l-3-2-3 2-3-2-3 2z', 'M9 8h6M9 11.5h6M9 15h3.5'],
   stok: ['M3 7.5L12 3l9 4.5-9 4.5z', 'M3 7.5v9L12 21l9-4.5v-9', 'M12 12v9'],
   aplikasi: ['M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'],
   garansi: ['M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z', 'M8.5 12l2.5 2.5 4.5-5'],
@@ -44,7 +45,7 @@ const IKON = {
 };
 
 const KELOMPOK = [
-  ['Penjualan', ['ringkasan', 'pesanan', 'langganan', 'laporan', 'garansi', 'ulasan']],
+  ['Penjualan', ['ringkasan', 'pesanan', 'invoice', 'langganan', 'laporan', 'garansi', 'ulasan']],
   ['Produk & harga', ['stok', 'aplikasi', 'promo', 'produk', 'margin', 'riwayat', 'impor']],
   ['Pelanggan & mitra', ['member', 'affiliate', 'reseller', 'ebook', 'mitra']],
   ['Konten & pengaturan', ['toko', 'sorotan', 'blog', 'film', 'notifikasi']],
