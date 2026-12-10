@@ -1,5 +1,5 @@
 // Menu Pesanan: daftar pesanan dari website, ubah status, hubungi pembeli lewat WhatsApp, pantau masa aktif.
-import { el, q, rp, toast, waktu, hariIni, tautanWa } from './alat.js';
+import { el, q, rp, toast, waktu, hariIni, tautanWa, isian } from './alat.js';
 import { pesanGaransiLink, pesanGaransiManual } from './garansi-baca.js';
 import { formPesananBaru, SUMBER } from './pesanan-baru.js';
 import { formGaransiManual } from './garansi-manual.js';
@@ -110,7 +110,7 @@ export async function halamanPesanan(supabase, halaman) {
   };
   const dasar = '*,order_items(app_name,plan_label,variant_label,price,duration_days)';
   const item = 'id,app_name,plan_label,variant_label,price,duration_days,hpp,variant_id,variant_code';
-  const lengkap = ',reviews(rating,status),warranties(id,on_time,status)';
+  const lengkap = ',reviews(app_name,rating,body,display_name,status),warranties(id,on_time,status)';
   // kolom ulasan, garansi, HPP, dan produk digital baru ada setelah migration Tahap 8 / garansi / pesanan_admin_laporan / produk_digital
   let kolomDipakai = null;
   const daftarKolom = [`*,order_items(${item},produk_id)${lengkap}`, `*,order_items(${item})${lengkap}`,
@@ -153,6 +153,19 @@ export async function halamanPesanan(supabase, halaman) {
   // affiliate (setelah migration affiliate): pesanan bisa diatasnamakan affiliate → komisi otomatis saat Aktif
   const mitra = pesanan.some((o) => 'partner_id' in o)
     ? await q(supabase.from('partners').select('id,name,kind,referral_code,is_active').order('name')).catch(() => []) : [];
+
+  // pelanggan (setelah migration pelanggan): berapa kali orang ini sudah beli
+  const infoPelanggan = new Map();
+  if (pesanan.some((o) => 'pelanggan_id' in o)) {
+    for (const p of await q(supabase.from('v_pelanggan').select('id,nama,pesanan,pesanan_semua,belanja,member_id').limit(5000)).catch(() => [])) infoPelanggan.set(p.id, p);
+  }
+  const bukaPelanggan = (id) => { sessionStorage.setItem('ixvii-buka-pelanggan', String(id)); location.hash = 'pelanggan'; };
+  const tagPelanggan = (o) => {
+    const p = infoPelanggan.get(o.pelanggan_id);
+    if (!p) return null;
+    return el('button', { type: 'button', class: 'tautan', title: `Riwayat ${p.nama}: ${p.pesanan_semua} pesanan · belanja ${rp(p.belanja)}`, onclick: () => bukaPelanggan(p.id) },
+      p.pesanan >= 2 ? `★ Langganan ke-${p.pesanan} · lihat riwayat` : p.pesanan_semua >= 2 ? `${p.pesanan_semua} pesanan · lihat riwayat` : 'Pelanggan baru · profil');
+  };
 
   const cari = el('input', { type: 'search', placeholder: 'Cari kode, nama, nomor WhatsApp, atau aplikasi…', 'aria-label': 'Cari pesanan' });
   const tab = el('div', { class: 'row tab', role: 'group', 'aria-label': 'Saring pesanan' });
@@ -255,6 +268,11 @@ export async function halamanPesanan(supabase, halaman) {
         }));
       } }, 'Aktifkan garansi'));
     }
+    // admin menulis ulasan + bintang sendiri (langsung tampil di website)
+    const bisaTulis = o.reviews == null || o.reviews.every((r) => 'app_name' in r);
+    const tombolTulis = bisaTulis ? el('button', { type: 'button', class: o.reviews?.length ? 'sec kecil' : 'kecil', onclick: () => slot.replaceChildren(formUlasanAdmin(o, () => slot.replaceChildren())) },
+      o.reviews?.length ? 'Ubah ulasan' : 'Tulis ulasan sendiri') : null;
+    if (tombolTulis) wadah.append(tombolTulis);
     if (g && o.reviews?.length) return luar;
     // tanpa migration garansi: tetap link ulasan seperti sebelumnya
     const ulasanSaja = !!g || !('warranties' in o);
@@ -271,7 +289,9 @@ export async function halamanPesanan(supabase, halaman) {
           : pesanGaransiLink(o, url);
         wadah.replaceChildren(...tag,
           el('a', { class: 'btn kecil wa', href: tautanWa(o.customer_wa, teks), target: '_blank', rel: 'noopener' }, ulasanSaja ? 'Kirim link ulasan lewat WhatsApp' : 'Kirim link garansi lewat WhatsApp'),
-          el('button', { type: 'button', class: 'sec kecil', onclick: () => salinTeks(url, 'Link disalin') }, 'Salin link'));
+          el('a', { class: 'btn sec kecil', href: url, target: '_blank', rel: 'noopener' }, 'Buka form ↗'),
+          el('button', { type: 'button', class: 'sec kecil', onclick: () => salinTeks(url, 'Link disalin') }, 'Salin link'),
+          ...(tombolTulis ? [tombolTulis] : []));
       } catch (err) { toast('Gagal: ' + err.message, true); buat.disabled = false; }
     });
     wadah.append(buat);
@@ -279,6 +299,47 @@ export async function halamanPesanan(supabase, halaman) {
       onclick: () => salinTeks(pesanGaransiManual(o), 'Template garansi disalin') }, 'Salin template manual'));
     return luar;
   };
+
+  /** Form ulasan dari admin: bintang + isi per aplikasi, nama tampil, langsung tampil di website. */
+  function formUlasanAdmin(o, tutup) {
+    const apps = [...new Set((o.order_items || []).map((i) => i.app_name).filter(Boolean))];
+    const lama = (app) => (o.reviews || []).find((r) => r.app_name === app) || (o.reviews || []).find((r) => app.toLowerCase().startsWith(String(r.app_name).toLowerCase()));
+    const nama = el('input', { type: 'text', maxlength: 40, value: o.reviews?.[0]?.display_name || '', placeholder: 'Kosong = nama pembeli disamarkan (mis. "Siti A.")' });
+    const tampil = el('input', { type: 'checkbox', checked: true });
+    const baris = apps.map((app) => {
+      const r = lama(app);
+      let nilai = r?.rating || 5;
+      const bintang = el('div', { class: 'bintang', role: 'radiogroup', 'aria-label': `Bintang untuk ${app}` });
+      const lukis = () => bintang.replaceChildren(...[1, 2, 3, 4, 5].map((n) => el('button', {
+        type: 'button', role: 'radio', 'aria-checked': String(n === nilai), 'aria-label': `${n} bintang`, class: n <= nilai ? 'on' : '',
+        onclick: () => { nilai = n; lukis(); },
+      }, '★')));
+      lukis();
+      const isi = el('textarea', { rows: 2, maxlength: 600, placeholder: 'Isi ulasan (opsional), mis. "Akunnya cepat dikirim, aman sampai sekarang."' });
+      isi.value = r?.body || '';
+      return { app, isi, nilai: () => nilai, elemen: el('div', { class: 'baris-ulasan' }, el('b', {}, app), bintang, isi) };
+    });
+    const simpan = el('button', { type: 'button', class: 'kecil' }, 'Simpan ulasan');
+    simpan.addEventListener('click', async () => {
+      simpan.disabled = true;
+      try {
+        const data = baris.map((b) => ({ app: b.app, rating: b.nilai(), isi: b.isi.value.trim() }));
+        await q(supabase.rpc('ulasan_admin', { p_kode: o.code, p_ulasan: data, p_nama: nama.value.trim() || null, p_tampil: tampil.checked }));
+        o.reviews = data.map((d) => ({ app_name: d.app, rating: d.rating, body: d.isi || null, display_name: nama.value.trim() || null, status: tampil.checked ? 'tampil' : 'menunggu' }));
+        toast(tampil.checked ? 'Ulasan tersimpan & langsung tampil di website' : 'Ulasan tersimpan (menunggu, tampilkan dari menu Ulasan)');
+        gambarDaftar();
+      } catch (err) {
+        toast(/ulasan_admin/.test(err.message) ? 'Jalankan migration 20261210000000_pelanggan_laporan_ulasan.sql dulu' : 'Gagal: ' + err.message, true);
+        simpan.disabled = false;
+      }
+    });
+    return el('div', { class: 'item-form form-ulasan' },
+      el('p', { class: 'muted', style: 'margin:0 0 6px' }, 'Ulasan dari kamu untuk pesanan ini. Tercatat sebagai pembelian terverifikasi pesanan ', el('b', {}, o.code), '.'),
+      ...baris.map((b) => b.elemen),
+      isian('Nama yang tampil', nama),
+      el('label', { class: 'row' }, tampil, el('span', {}, 'Langsung tampilkan di website')),
+      el('div', { class: 'row', style: 'margin-top:8px' }, simpan, el('button', { type: 'button', class: 'sec kecil', onclick: tutup }, 'Batal')));
+  }
 
   /** Ubah HPP item pesanan (misalnya modal promo). Komisi affiliate pesanan ikut dihitung ulang. */
   const bagianHpp = (o) => {
@@ -348,7 +409,7 @@ export async function halamanPesanan(supabase, halaman) {
           o.coupon_code ? el('span', { class: 'tag kuning' }, `Kupon ${o.coupon_code} -${rp(o.coupon_discount)}`) : null),
         el('span', { class: 'muted' }, waktu(o.created_at))),
       el('div', { class: 'row', style: 'margin-top:6px' },
-        el('span', {}, o.customer_name), el('span', { class: 'muted' }, '+' + o.customer_wa),
+        el('span', {}, o.customer_name), el('span', { class: 'muted' }, '+' + o.customer_wa), tagPelanggan(o),
         el('a', { class: 'btn kecil wa', href: tautanWa(o.customer_wa, sapa), target: '_blank', rel: 'noopener' }, 'Chat WhatsApp')),
       el('ul', { class: 'isi-pesanan' }, (o.order_items || []).map((i) =>
         el('li', {}, `${i.app_name} · ${i.plan_label} · ${i.variant_label}`, el('span', { class: 'num' }, rp(i.price))))),

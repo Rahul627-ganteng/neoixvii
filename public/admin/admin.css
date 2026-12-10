@@ -526,3 +526,43 @@ a.stat-tautan:hover .stat { border-color: var(--aksen); }
   body.inv-mode-cetak .inv-simple { margin: 0 auto; box-shadow: none; }
   @page { size: A4; margin: 0; }
 }
+
+/* ================================================================ pelanggan */
+.pelanggan { margin-bottom: 10px; }
+.pelanggan.terbuka { border-color: var(--aksen); }
+.pelanggan .tag { margin-left: 4px; }
+.pelanggan input[type=checkbox] { width: 20px; height: 20px; margin-top: 2px; flex: none; }
+.nama-pelanggan { font-size: 16px; }
+.chip-app { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.chip-app .tag { margin: 0; }
+.detail-pelanggan { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 12px; }
+.daftar-riwayat { list-style: none; margin: 8px 0 0; padding: 0; }
+.riwayat-pesanan { padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
+.bar-gabung { position: sticky; top: 8px; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0;
+  padding: 10px 12px; background: var(--surface); border: 2px solid var(--aksen); border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+.bar-gabung[hidden] { display: none; }
+.saran-gabung { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+
+/* ulasan dari admin */
+.form-ulasan { margin-top: 8px; }
+.baris-ulasan { display: grid; gap: 4px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.bintang { display: flex; gap: 2px; }
+.bintang button { background: none; border: 0; padding: 0 2px; min-height: 0; font-size: 28px; line-height: 1; color: var(--line-kuat); cursor: pointer; }
+.bintang button.on { color: #f5a623; }
+.bintang button:focus-visible { outline: 2px solid var(--aksen); outline-offset: 2px; border-radius: 4px; }
+
+/* laporan: rincian harian & perbandingan */
+.naik { color: var(--green); font-weight: 700; white-space: nowrap; }
+.turun { color: var(--red); font-weight: 700; white-space: nowrap; }
+.rincian-harian { display: grid; gap: 8px; margin-top: 8px; }
+.hari-laporan { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 0 12px; }
+.hari-laporan[open] { padding-bottom: 12px; }
+.hari-laporan summary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; padding: 12px 0; cursor: pointer; list-style: none; }
+.hari-laporan summary::-webkit-details-marker { display: none; }
+.hari-laporan summary::before { content: '▸'; color: var(--quiet); margin-right: -4px; }
+.hari-laporan[open] summary::before { content: '▾'; }
+.hari-judul { flex: 1 1 220px; }
+.hari-angka small { color: var(--quiet); font-weight: 600; }
+.daftar-beli { margin-top: 10px; display: grid; gap: 4px; font-size: 14px; }
+.daftar-beli .row { gap: 6px 10px; padding: 4px 0; border-bottom: 1px dashed var(--line); }
+.daftar-beli .num { margin-left: auto; font-weight: 700; }
