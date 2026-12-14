@@ -566,3 +566,74 @@ a.stat-tautan:hover .stat { border-color: var(--aksen); }
 .daftar-beli { margin-top: 10px; display: grid; gap: 4px; font-size: 14px; }
 .daftar-beli .row { gap: 6px 10px; padding: 4px 0; border-bottom: 1px dashed var(--line); }
 .daftar-beli .num { margin-left: auto; font-weight: 700; }
+
+/* ================================================================ poster promo (selalu ukuran asli; pratinjau diperkecil) */
+.poster-bingkai { background: #111; }
+.poster-bundle { display: grid; gap: 6px; margin-top: 6px; }
+.poster-bundle input { width: 20px; height: 20px; flex: none; }
+.px { position: relative; overflow: hidden; color: #fff; font-family: Inter, Helvetica, Arial, sans-serif; background: #000; }
+.px-merah { background: radial-gradient(120% 70% at 50% 0%, #e61e32 0%, #7d0a16 38%, #120203 78%, #000 100%); }
+.px-hitam { background: radial-gradient(90% 50% at 80% 10%, rgba(230,30,50,.35), transparent 60%), radial-gradient(80% 40% at 10% 100%, rgba(230,30,50,.22), transparent 60%), #050505; }
+.px-ilustrasi { position: absolute; inset: 0 0 45% 0; background-size: cover; background-position: center top; }
+.px-ilustrasi::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.15) 0%, rgba(0,0,0,.35) 55%, #000 100%); }
+.px-merah .px-ilustrasi::after { background: linear-gradient(180deg, rgba(0,0,0,.1) 0%, rgba(80,6,14,.55) 60%, #2a0306 100%); }
+.px-isi { position: absolute; display: flex; flex-direction: column; gap: 26px; }
+.px-story .px-isi { inset: 180px 84px; }
+.px-feed .px-isi { inset: 56px 64px; gap: 18px; }
+.px-kepala { display: flex; justify-content: space-between; align-items: center; }
+.px-kepala img { height: 96px; width: auto; }
+.px-feed .px-kepala img { height: 72px; }
+.px-lencana { border: 3px solid #fff; border-radius: 999px; padding: 8px 22px; font-weight: 900; font-size: 26px; letter-spacing: .14em; }
+.px-judul { font-weight: 900; font-size: 128px; line-height: .92; letter-spacing: -.02em; text-shadow: 0 6px 30px rgba(0,0,0,.4); }
+.px-feed .px-judul { font-size: 92px; }
+.px-sub { font-size: 38px; font-weight: 600; line-height: 1.2; color: rgba(255,255,255,.88); }
+.px-feed .px-sub { font-size: 30px; }
+.px-waktu { margin-top: 6px; }
+.px-label { font-size: 28px; font-weight: 800; letter-spacing: .2em; color: rgba(255,255,255,.85); margin-bottom: 12px; }
+.px-feed .px-label { font-size: 22px; margin-bottom: 8px; }
+.px-hitung { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.px-kotak { background: #fff; color: #000; border-radius: 22px; text-align: center; padding: 14px 0 12px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.px-kotak b { display: block; font-size: 96px; font-weight: 900; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: #e61e32; }
+.px-kotak span { font-size: 22px; font-weight: 800; letter-spacing: .18em; color: #333; }
+.px-feed .px-kotak b { font-size: 64px; }
+.px-feed .px-kotak span { font-size: 17px; }
+.px-feed .px-kotak { border-radius: 16px; padding: 10px 0 8px; }
+.px-sampai { margin-top: 10px; font-size: 24px; color: rgba(255,255,255,.75); font-weight: 600; }
+.px-feed .px-sampai { font-size: 19px; margin-top: 6px; }
+.px-utama { position: relative; background: #fff; color: #111; border-radius: 30px; padding: 34px 36px 30px; border-top: 10px solid #e61e32; }
+.px-feed .px-utama { padding: 22px 28px 20px; border-radius: 22px; }
+.px-hemat { position: absolute; top: -34px; right: 28px; background: #ffd400; color: #000; font-weight: 900; font-size: 34px; padding: 10px 22px; border-radius: 14px; transform: rotate(3deg); box-shadow: 0 8px 20px rgba(0,0,0,.3); }
+.px-feed .px-hemat { font-size: 26px; top: -26px; }
+.px-best { display: inline-block; background: #e61e32; color: #fff; font-weight: 900; font-size: 22px; letter-spacing: .14em; padding: 6px 14px; border-radius: 8px; margin-bottom: 10px; }
+.px-feed .px-best { font-size: 17px; margin-bottom: 6px; }
+.px-nama { font-size: 54px; font-weight: 900; line-height: 1.02; letter-spacing: -.01em; }
+.px-feed .px-nama { font-size: 40px; }
+.px-app { font-size: 30px; font-weight: 700; color: #e61e32; margin-top: 8px; line-height: 1.2; }
+.px-feed .px-app { font-size: 24px; margin-top: 4px; }
+.px-durasi { font-size: 24px; color: #555; margin-top: 4px; }
+.px-feed .px-durasi { font-size: 19px; }
+.px-harga { display: flex; align-items: baseline; gap: 18px; margin-top: 14px; }
+.px-harga s { font-size: 32px; color: #888; font-weight: 600; }
+.px-harga b { font-size: 112px; font-weight: 900; line-height: .9; letter-spacing: -.04em; color: #000; }
+.px-feed .px-harga { margin-top: 8px; }
+.px-feed .px-harga s { font-size: 24px; }
+.px-feed .px-harga b { font-size: 78px; }
+.px-stok { margin-top: 14px; display: inline-block; background: #000; color: #fff; font-weight: 900; font-size: 24px; letter-spacing: .12em; padding: 8px 16px; border-radius: 10px; }
+.px-feed .px-stok { font-size: 18px; margin-top: 8px; }
+.px-lain { display: grid; gap: 12px; }
+.px-baris { display: flex; justify-content: space-between; align-items: center; gap: 16px; background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.22); border-radius: 18px; padding: 16px 22px; }
+.px-baris b { font-size: 32px; font-weight: 800; display: block; }
+.px-baris small { font-size: 21px; color: rgba(255,255,255,.75); }
+.px-baris-harga { text-align: right; white-space: nowrap; }
+.px-baris-harga s { display: block; font-size: 22px; color: rgba(255,255,255,.6); }
+.px-baris-harga b { font-size: 42px; font-weight: 900; }
+.px-feed .px-baris { padding: 10px 18px; border-radius: 14px; }
+.px-feed .px-baris b { font-size: 26px; }
+.px-feed .px-baris small { font-size: 17px; }
+.px-feed .px-baris-harga b { font-size: 32px; }
+.px-cta { margin-top: auto; background: #e61e32; border-radius: 22px; padding: 22px 26px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.px-cta b { display: block; font-size: 30px; font-weight: 900; letter-spacing: .02em; line-height: 1.2; }
+.px-cta span { display: block; margin-top: 6px; font-size: 22px; color: rgba(255,255,255,.8); font-weight: 600; }
+.px-feed .px-cta { padding: 14px 20px; border-radius: 16px; }
+.px-feed .px-cta b { font-size: 24px; }
+.px-feed .px-cta span { font-size: 17px; margin-top: 2px; }
