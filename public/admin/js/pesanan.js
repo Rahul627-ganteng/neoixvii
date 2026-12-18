@@ -410,7 +410,8 @@ export async function halamanPesanan(supabase, halaman) {
         el('span', { class: 'muted' }, waktu(o.created_at))),
       el('div', { class: 'row', style: 'margin-top:6px' },
         el('span', {}, o.customer_name), el('span', { class: 'muted' }, '+' + o.customer_wa), tagPelanggan(o),
-        el('a', { class: 'btn kecil wa', href: tautanWa(o.customer_wa, sapa), target: '_blank', rel: 'noopener' }, 'Chat WhatsApp')),
+        el('a', { class: 'btn kecil wa', href: tautanWa(o.customer_wa, sapa), target: '_blank', rel: 'noopener' }, 'Chat WhatsApp'),
+        ['dibayar', 'aktif', 'selesai'].includes(o.status) ? el('button', { type: 'button', class: 'sec kecil', onclick: () => { sessionStorage.setItem('ixvii-refund-kode', o.code); location.hash = 'refund'; } }, 'Hitung refund') : null),
       el('ul', { class: 'isi-pesanan' }, (o.order_items || []).map((i) =>
         el('li', {}, `${i.app_name} · ${i.plan_label} · ${i.variant_label}`, el('span', { class: 'num' }, rp(i.price))))),
       el('div', { class: 'row', style: 'justify-content:space-between' },

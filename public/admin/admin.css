@@ -637,3 +637,12 @@ a.stat-tautan:hover .stat { border-color: var(--aksen); }
 .px-feed .px-cta { padding: 14px 20px; border-radius: 16px; }
 .px-feed .px-cta b { font-size: 24px; }
 .px-feed .px-cta span { font-size: 17px; margin-top: 2px; }
+
+/* ================================================================ kalkulator refund */
+.pilih-sebab { display: grid; gap: 8px; }
+.pilih-sebab input { width: 20px; height: 20px; flex: none; margin-top: 1px; }
+.opsi-refund, .template-refund { display: grid; gap: 8px; }
+.opsi-refund .item-form > div { margin-top: 4px; }
+.opsi-refund .saran { border: 2px solid var(--green); }
+.template-refund summary { cursor: pointer; }
+.template-refund pre { margin: 10px 0; }

@@ -20,6 +20,7 @@ const IKON = {
   pesanan: ['M6 3h12l1 4H5z', 'M5 7h14l-1.2 12.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z', 'M9 11a3 3 0 0 0 6 0'],
   laporan: ['M4 20V10M10 20V4M16 20v-7M22 20H2'],
   invoice: ['M6 3h12v18l-3-2-3 2-3-2-3 2z', 'M9 8h6M9 11.5h6M9 15h3.5'],
+  refund: ['M3 12a9 9 0 1 0 3-6.7', 'M3 4v5h5', 'M12 7.5v9M14.5 9.5c0-1-1.1-1.8-2.5-1.8s-2.5.8-2.5 1.8 1.1 1.5 2.5 1.8 2.5.8 2.5 1.8-1.1 1.8-2.5 1.8-2.5-.8-2.5-1.8'],
   poster: ['M5 3h14v18H5z', 'M8 7h8M8 10.5h5', 'M12 14a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 15.5V17l1 .8'],
   pelanggan: ['M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M2 21a7 7 0 0 1 14 0', 'M16 3.5a4 4 0 0 1 0 7.5', 'M22 21a7 7 0 0 0-4-6.3'],
   stok: ['M3 7.5L12 3l9 4.5-9 4.5z', 'M3 7.5v9L12 21l9-4.5v-9', 'M12 12v9'],
@@ -47,7 +48,7 @@ const IKON = {
 };
 
 const KELOMPOK = [
-  ['Penjualan', ['ringkasan', 'pesanan', 'pelanggan', 'invoice', 'langganan', 'laporan', 'garansi', 'ulasan']],
+  ['Penjualan', ['ringkasan', 'pesanan', 'pelanggan', 'invoice', 'langganan', 'laporan', 'garansi', 'refund', 'ulasan']],
   ['Produk & harga', ['stok', 'aplikasi', 'promo', 'poster', 'produk', 'margin', 'riwayat', 'impor']],
   ['Pelanggan & mitra', ['member', 'affiliate', 'reseller', 'ebook', 'mitra']],
   ['Konten & pengaturan', ['toko', 'sorotan', 'blog', 'film', 'notifikasi']],
