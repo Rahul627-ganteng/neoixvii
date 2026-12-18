@@ -26,6 +26,7 @@ import { halamanSorotan } from './sorotan.js';
 import { halamanInvoice } from './invoice.js';
 import { halamanPelanggan } from './pelanggan.js';
 import { halamanPoster } from './poster.js';
+import { halamanRefund } from './refund.js';
 import { pasangMenu, tandaiMenu } from './menu.js';
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -97,6 +98,7 @@ const RUTE = {
   invoice: () => halamanInvoice(supabase, halaman),
   pelanggan: () => halamanPelanggan(supabase, halaman),
   poster: () => halamanPoster(supabase, halaman),
+  refund: () => halamanRefund(supabase, halaman),
 };
 let ruteTerakhir = null;
 async function rute() {
